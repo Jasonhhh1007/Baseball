@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import socket
 import sys
 import webbrowser
@@ -147,7 +148,7 @@ def find_free_port(start: int = DEFAULT_PORT, tries: int = 20) -> int:
     for port in range(start, start + tries):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             try:
-                s.bind(("127.0.0.1", port))
+                s.bind(("0.0.0.0", port))   # ← 修改这里
                 return port
             except OSError:
                 continue
@@ -155,8 +156,17 @@ def find_free_port(start: int = DEFAULT_PORT, tries: int = 20) -> int:
 
 
 def main(port: int | None = None, open_browser: bool = True):
-    chosen = port or find_free_port()
-    url = f"http://127.0.0.1:{chosen}"
+    # Railway 部署适配
+    if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("PORT"):
+        port = int(os.environ.get("PORT", 8080))
+        host = "0.0.0.0"
+        open_browser = False
+    else:
+        chosen = port or find_free_port()
+        port = chosen
+        host = "127.0.0.1"
+
+    url = f"http://{host}:{port}"
     print()
     print("=" * 50)
     print("  棒球球员测评 Web 已启动")
@@ -165,12 +175,14 @@ def main(port: int | None = None, open_browser: bool = True):
     print(f"  浏览器打开: {url}")
     print("=" * 50)
     print()
-    if open_browser:
+
+    if open_browser and not os.environ.get("RAILWAY_ENVIRONMENT"):
         try:
             webbrowser.open(url)
         except OSError:
             pass
-    app.run(host="127.0.0.1", port=chosen, debug=False, use_reloader=False, threaded=True)
+
+    app.run(host=host, port=port, debug=False, use_reloader=False, threaded=True)
 
 
 if __name__ == "__main__":
