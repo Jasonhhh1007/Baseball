@@ -29,7 +29,9 @@ def _commentary_to_dict(c: PitcherCommentary | None) -> dict | None:
 
 def report_to_dict(report: EvaluationReport) -> dict[str, Any]:
     result: dict[str, Any] = {
+        "role": "pitcher",
         "pitcher_name": report.pitcher_name,
+        "player_name": report.pitcher_name,
         "overall_score": report.overall_score,
         "overall_grade": report.overall_grade,
         "level_label": report.level_label,

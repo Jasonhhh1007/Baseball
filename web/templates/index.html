@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>棒球投手测评</title>
+  <title>棒球球员测评</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -12,166 +12,167 @@
       <div class="logo">
         <span class="logo-icon">⚾</span>
         <div>
-          <h1>棒球投手测评</h1>
-          <p>跨赛季加权对比 · 近五场状态分析</p>
+          <h1>棒球球员测评系统</h1>
+          <p>投手 · 击球员 · 守备 · 跨赛季加权 · 近五场状态</p>
         </div>
       </div>
-      <div class="sample-btns">
-        <button type="button" class="btn btn-ghost" data-sample="ace_pitcher">王牌示例</button>
-        <button type="button" class="btn btn-ghost" data-sample="average_pitcher">平均示例</button>
-      </div>
     </div>
+    <nav class="role-tabs" id="role-tabs">
+      <button type="button" class="role-tab active" data-role="pitcher">投手</button>
+      <button type="button" class="role-tab" data-role="batter">击球员</button>
+      <button type="button" class="role-tab" data-role="fielder">守备员</button>
+    </nav>
   </header>
 
   <main class="layout">
     <section class="panel panel-form">
-      <h2>投手数据</h2>
-      <form id="eval-form" novalidate>
-        <fieldset>
-          <legend>基本信息</legend>
-          <label class="field field-wide">
-            <span>投手姓名</span>
-            <input name="name" type="text" placeholder="例如：山本由伸">
-          </label>
-        </fieldset>
-
-        <fieldset class="fieldset-season">
-          <legend>本赛季 <small>必填场次 G 与 IP</small></legend>
-          <div class="grid grid-3">
-            <label class="field">
-              <span>出场场次 G <em>*</em></span>
-              <input name="curr_games" type="number" min="0" placeholder="8">
-            </label>
-            <label class="field">
-              <span>局数 IP <em>*</em></span>
-              <input name="curr_ip" type="number" step="0.1" min="0.1" required placeholder="48">
-            </label>
-            <label class="field">
-              <span>三振 K</span>
-              <input name="curr_k" type="number" min="0" placeholder="62">
-            </label>
-            <label class="field">
-              <span>保送 BB</span>
-              <input name="curr_bb" type="number" min="0" placeholder="8">
-            </label>
-            <label class="field">
-              <span>安打 H</span>
-              <input name="curr_h" type="number" min="0" placeholder="32">
-            </label>
-            <label class="field">
-              <span>本垒打 HR</span>
-              <input name="curr_hr" type="number" min="0" placeholder="3">
-            </label>
-            <label class="field">
-              <span>自责分 ER</span>
-              <input name="curr_er" type="number" min="0" placeholder="可选">
-            </label>
-            <label class="field">
-              <span>ERA</span>
-              <input name="curr_era" type="number" step="0.01" min="0" placeholder="可选">
-            </label>
-            <label class="field">
-              <span>WHIP / FIP</span>
-              <input name="curr_whip" type="number" step="0.001" min="0" placeholder="WHIP">
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="fieldset-season">
-          <legend>上赛季 <small>填写后与本赛季按场次加权对比</small></legend>
-          <div class="grid grid-3">
-            <label class="field">
-              <span>出场场次 G</span>
-              <input name="last_games" type="number" min="0" placeholder="32">
-            </label>
-            <label class="field">
-              <span>局数 IP</span>
-              <input name="last_ip" type="number" step="0.1" min="0" placeholder="164">
-            </label>
-            <label class="field">
-              <span>三振 K</span>
-              <input name="last_k" type="number" min="0">
-            </label>
-            <label class="field">
-              <span>保送 BB</span>
-              <input name="last_bb" type="number" min="0">
-            </label>
-            <label class="field">
-              <span>安打 H</span>
-              <input name="last_h" type="number" min="0">
-            </label>
-            <label class="field">
-              <span>本垒打 HR</span>
-              <input name="last_hr" type="number" min="0">
-            </label>
-            <label class="field">
-              <span>自责分 ER</span>
-              <input name="last_er" type="number" min="0">
-            </label>
-            <label class="field">
-              <span>ERA</span>
-              <input name="last_era" type="number" step="0.01" min="0">
-            </label>
-            <label class="field">
-              <span>WHIP</span>
-              <input name="last_whip" type="number" step="0.001" min="0">
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="fieldset-recent">
-          <legend>近五场 <small>五场比赛合计数据，用于近期状态</small></legend>
-          <div class="grid grid-3">
-            <label class="field">
-              <span>局数 IP</span>
-              <input name="last5_ip" type="number" step="0.1" min="0" placeholder="32">
-            </label>
-            <label class="field">
-              <span>三振 K</span>
-              <input name="last5_k" type="number" min="0" placeholder="38">
-            </label>
-            <label class="field">
-              <span>保送 BB</span>
-              <input name="last5_bb" type="number" min="0" placeholder="4">
-            </label>
-            <label class="field">
-              <span>安打 H</span>
-              <input name="last5_h" type="number" min="0" placeholder="18">
-            </label>
-            <label class="field">
-              <span>本垒打 HR</span>
-              <input name="last5_hr" type="number" min="0" placeholder="2">
-            </label>
-            <label class="field">
-              <span>自责分 ER / ERA</span>
-              <input name="last5_er" type="number" min="0" placeholder="ER">
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">开始测评</button>
-          <button type="button" class="btn btn-ghost" id="btn-export-pdf" disabled>导出 PDF</button>
-          <button type="reset" class="btn btn-ghost">清空</button>
+      <!-- 投手 -->
+      <form class="role-form" id="form-pitcher" data-role="pitcher">
+        <div class="form-head">
+          <h2>投手数据</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-sample="ace_pitcher">示例</button>
         </div>
+        <label class="field field-wide"><span>姓名</span><input name="name" placeholder="投手姓名"></label>
+        <fieldset><legend>本赛季 <em>G + IP</em></legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="curr_games" type="number" min="0"></label>
+            <label class="field"><span>局数 IP *</span><input name="curr_ip" type="number" step="0.1" min="0.1" required></label>
+            <label class="field"><span>K</span><input name="curr_k" type="number" min="0"></label>
+            <label class="field"><span>BB</span><input name="curr_bb" type="number" min="0"></label>
+            <label class="field"><span>H</span><input name="curr_h" type="number" min="0"></label>
+            <label class="field"><span>HR</span><input name="curr_hr" type="number" min="0"></label>
+            <label class="field"><span>ER</span><input name="curr_er" type="number" min="0"></label>
+            <label class="field"><span>ERA</span><input name="curr_era" type="number" step="0.01"></label>
+            <label class="field"><span>WHIP</span><input name="curr_whip" type="number" step="0.001"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>上赛季</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="last_games" type="number" min="0"></label>
+            <label class="field"><span>IP</span><input name="last_ip" type="number" step="0.1"></label>
+            <label class="field"><span>K</span><input name="last_k" type="number" min="0"></label>
+            <label class="field"><span>BB</span><input name="last_bb" type="number" min="0"></label>
+            <label class="field"><span>H</span><input name="last_h" type="number" min="0"></label>
+            <label class="field"><span>HR</span><input name="last_hr" type="number" min="0"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>近五场</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>IP</span><input name="last5_ip" type="number" step="0.1"></label>
+            <label class="field"><span>K</span><input name="last5_k" type="number" min="0"></label>
+            <label class="field"><span>BB</span><input name="last5_bb" type="number" min="0"></label>
+            <label class="field"><span>H</span><input name="last5_h" type="number" min="0"></label>
+            <label class="field"><span>HR</span><input name="last5_hr" type="number" min="0"></label>
+          </div>
+        </fieldset>
       </form>
+
+      <!-- 击球员 -->
+      <form class="role-form hidden" id="form-batter" data-role="batter">
+        <div class="form-head">
+          <h2>击球员数据</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-sample="ace_batter">示例</button>
+        </div>
+        <label class="field field-wide"><span>姓名</span><input name="name" placeholder="击球员姓名"></label>
+        <fieldset><legend>本赛季 <em>G + PA/AB</em></legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="curr_games" type="number" min="0"></label>
+            <label class="field"><span>打席 PA *</span><input name="curr_pa" type="number" min="1" required></label>
+            <label class="field"><span>打数 AB</span><input name="curr_ab" type="number" min="0"></label>
+            <label class="field"><span>安打 H</span><input name="curr_h" type="number" min="0"></label>
+            <label class="field"><span>二垒打 2B</span><input name="curr_doubles" type="number" min="0"></label>
+            <label class="field"><span>三垒打 3B</span><input name="curr_triples" type="number" min="0"></label>
+            <label class="field"><span>本垒打 HR</span><input name="curr_hr" type="number" min="0"></label>
+            <label class="field"><span>保送 BB</span><input name="curr_bb" type="number" min="0"></label>
+            <label class="field"><span>三振 SO</span><input name="curr_so" type="number" min="0"></label>
+            <label class="field"><span>打点 RBI</span><input name="curr_rbi" type="number" min="0"></label>
+            <label class="field"><span>OPS</span><input name="curr_ops" type="number" step="0.001" placeholder="可空"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>上赛季</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="last_games" type="number" min="0"></label>
+            <label class="field"><span>PA</span><input name="last_pa" type="number" min="0"></label>
+            <label class="field"><span>AB</span><input name="last_ab" type="number" min="0"></label>
+            <label class="field"><span>H</span><input name="last_h" type="number" min="0"></label>
+            <label class="field"><span>HR</span><input name="last_hr" type="number" min="0"></label>
+            <label class="field"><span>BB</span><input name="last_bb" type="number" min="0"></label>
+            <label class="field"><span>SO</span><input name="last_so" type="number" min="0"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>近五场（5 场合计）</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>PA</span><input name="last5_pa" type="number" min="0"></label>
+            <label class="field"><span>AB</span><input name="last5_ab" type="number" min="0"></label>
+            <label class="field"><span>H</span><input name="last5_h" type="number" min="0"></label>
+            <label class="field"><span>HR</span><input name="last5_hr" type="number" min="0"></label>
+            <label class="field"><span>BB</span><input name="last5_bb" type="number" min="0"></label>
+            <label class="field"><span>SO</span><input name="last5_so" type="number" min="0"></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- 守备 -->
+      <form class="role-form hidden" id="form-fielder" data-role="fielder">
+        <div class="form-head">
+          <h2>守备数据</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-sample="ace_fielder">示例</button>
+        </div>
+        <label class="field field-wide"><span>姓名</span><input name="name" placeholder="球员姓名"></label>
+        <fieldset><legend>本赛季 <em>G + 守备数据</em></legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="curr_games" type="number" min="0"></label>
+            <label class="field"><span>守位</span><input name="curr_position" placeholder="SS/CF"></label>
+            <label class="field"><span>守备局 INN *</span><input name="curr_inn" type="number" step="0.1" min="0.1" required></label>
+            <label class="field"><span>刺杀 PO</span><input name="curr_po" type="number" min="0"></label>
+            <label class="field"><span>助杀 A</span><input name="curr_a" type="number" min="0"></label>
+            <label class="field"><span>失误 E</span><input name="curr_e" type="number" min="0"></label>
+            <label class="field"><span>双杀 DP</span><input name="curr_dp" type="number" min="0"></label>
+            <label class="field"><span>DRS</span><input name="curr_drs" type="number" step="0.1" placeholder="可选"></label>
+            <label class="field"><span>OAA</span><input name="curr_oaa" type="number" step="0.1" placeholder="可选"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>上赛季</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>场次 G</span><input name="last_games" type="number" min="0"></label>
+            <label class="field"><span>INN</span><input name="last_inn" type="number" step="0.1"></label>
+            <label class="field"><span>PO</span><input name="last_po" type="number" min="0"></label>
+            <label class="field"><span>A</span><input name="last_a" type="number" min="0"></label>
+            <label class="field"><span>E</span><input name="last_e" type="number" min="0"></label>
+            <label class="field"><span>DP</span><input name="last_dp" type="number" min="0"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>近五场</legend>
+          <div class="grid grid-3">
+            <label class="field"><span>INN</span><input name="last5_inn" type="number" step="0.1"></label>
+            <label class="field"><span>PO</span><input name="last5_po" type="number" min="0"></label>
+            <label class="field"><span>A</span><input name="last5_a" type="number" min="0"></label>
+            <label class="field"><span>E</span><input name="last5_e" type="number" min="0"></label>
+            <label class="field"><span>DP</span><input name="last5_dp" type="number" min="0"></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="btn-analyze">开始测评</button>
+        <button type="button" class="btn btn-ghost" id="btn-export-pdf" disabled>导出 PDF</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">清空</button>
+      </div>
     </section>
 
     <section class="panel panel-result" id="result-panel">
       <div id="result-empty" class="result-empty">
         <div class="empty-icon">📊</div>
-        <p>填写左侧数据后点击「开始测评」</p>
-        <p class="hint">需填写本赛季；上赛季用于加权对比；近五场用于状态判断</p>
+        <p>选择角色并填写数据后点击「开始测评」</p>
       </div>
-
       <div id="result-content" class="result-content hidden">
+        <div class="result-actions" id="result-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf-2">下载 PDF</button>
+        </div>
         <div class="score-hero">
-          <div class="score-ring" id="score-ring">
-            <span class="score-value" id="overall-score">—</span>
-            <span class="score-unit">分</span>
-          </div>
+          <div class="score-ring" id="score-ring"><span class="score-value" id="overall-score">—</span><span class="score-unit">分</span></div>
           <div class="score-meta">
-            <h2 id="pitcher-name">—</h2>
+            <h2 id="player-name">—</h2>
             <div class="badges">
               <span class="badge badge-grade" id="overall-grade">—</span>
               <span class="badge badge-level" id="level-label">—</span>
@@ -180,66 +181,34 @@
             <p class="basis-line hidden" id="eval-basis"></p>
           </div>
         </div>
-
-        <div id="season-compare-block" class="block hidden">
-          <h3 class="section-title">赛季对比（场次加权）</h3>
-          <p class="weight-hint" id="season-weight-hint"></p>
-          <div class="compare-table-wrap">
-            <table class="compare-table" id="season-compare-table">
-              <thead>
-                <tr>
-                  <th>指标</th>
-                  <th>本赛季</th>
-                  <th>上赛季</th>
-                  <th>差值</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="last5-block" class="block hidden">
-          <h3 class="section-title">近五场</h3>
-          <div class="stats-grid" id="last5-stats"></div>
-        </div>
-
-        <h3 class="section-title">综合指标（评分用）</h3>
-        <div class="result-actions hidden" id="result-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf-result">下载 PDF 报告</button>
-        </div>
-
         <div id="commentary-block" class="commentary-block hidden">
           <h3 class="section-title">文字测评</h3>
           <p class="commentary-overview" id="commentary-overview"></p>
           <div id="commentary-sections"></div>
           <p class="commentary-conclusion" id="commentary-conclusion"></p>
         </div>
-
+        <div id="season-compare-block" class="block hidden">
+          <h3 class="section-title">赛季对比</h3>
+          <p class="weight-hint" id="season-weight-hint"></p>
+          <table class="compare-table" id="season-compare-table"><thead><tr><th>指标</th><th>本赛季</th><th>上赛季</th><th>差值</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div id="last5-block" class="block hidden">
+          <h3 class="section-title">近五场</h3>
+          <div class="stats-grid" id="last5-stats"></div>
+        </div>
+        <h3 class="section-title">综合指标</h3>
         <div class="stats-grid" id="derived-stats"></div>
-
         <h3 class="section-title">维度分析</h3>
         <div class="dimensions" id="dimensions"></div>
-
-        <div id="insights-block" class="block hidden">
-          <h3 class="section-title">分析要点</h3>
-          <ul class="insight-list" id="insights"></ul>
-        </div>
-
         <div id="warnings-block" class="block hidden">
           <h3 class="section-title">注意事项</h3>
           <ul class="warning-list" id="warnings"></ul>
         </div>
       </div>
-
       <div id="result-error" class="result-error hidden"></div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    加权公式：本赛季权重 = min(1, 本赛季场次÷上赛季场次) · 近五场 vs 本赛季判断状态
-  </footer>
-
+  <footer class="site-footer">加权：本赛季场次÷上赛季场次 · 近五场 vs 本赛季判断状态</footer>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
